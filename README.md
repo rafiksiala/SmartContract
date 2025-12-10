@@ -19,6 +19,8 @@ A minimal contract demonstrating how to store and retrieve a string on-chain.
 * View functions
 * Basic NatSpec
 
+---
+
 ### **2. SimpleStorage.sol**
 
 A basic storage contract implementing set, get, increment, and decrement logic.
@@ -31,6 +33,8 @@ A basic storage contract implementing set, get, increment, and decrement logic.
 * Visibility keywords
 * Clean function design
 
+---
+
 ### **3. Bidder.sol**
 
 A simple bidding contract that evaluates eligibility based on a minimum required bid.
@@ -42,6 +46,8 @@ A simple bidding contract that evaluates eligibility based on a minimum required
 * Clean setters
 * Boolean state handling
 * Lightweight business rules inside a smart contract
+
+---
 
 ### **4. Coin.sol**
 
@@ -57,7 +63,9 @@ Implements minting (restricted to a minter) and transferring tokens with events.
 * Error handling with `require`
 * Foundations of ERC-20 mechanics
 
-### **5. StateTransV2.sol**
+---
+
+### **5. StateTrans.sol**
 
 A time-based state machine that transitions through several stages (`Init → Reg → Vote → Done`) based on block timestamps.
 
@@ -69,22 +77,73 @@ A time-based state machine that transitions through several stages (`Init → Re
 * Demonstration of stage transitions
 * Internal tracking of time progression
 
-### **6. Ballot.sol**
+---
 
-A simplified yet complete on-chain voting system.
-The chairperson registers voters, who then cast weighted votes across proposals.
-The contract computes the winning proposal based on vote counts.
+### **6. SimpleBallot.sol**
+
+A simplified yet complete on-chain voting system based on the classic Solidity documentation example.
+
+The **chairperson registers voters**, who cast **weighted votes** across proposals.
+The contract then **computes the winning proposal** based on vote counts.
 
 **Concepts practiced:**
 
 * Structs (`Voter`, `Proposal`)
 * Mappings + dynamic arrays
-* Weighted voting
+* Weighted voting (chairperson = 2, others = 1)
 * Admin-only functions
 * Events for registration and votes
 * Looping and tallying results
 * Protecting state changes with `require`
 * Validating input (proposal indices, voter rights)
+
+This contract represents a clean, minimal implementation of a voting mechanism.
+
+---
+
+### **7. AdvancedBallot.sol**
+
+An advanced version of the ballot system implementing:
+
+#### ✔ **A full lifecycle using an enum state machine**
+
+`Init → Reg → Vote → Done`
+
+#### ✔ **Stage transitions controlled by time**
+
+* `Reg → Vote` after a fixed duration
+* `Vote → Done` when:
+
+  * the time window ends, **or**
+  * **all registered voters have voted**
+
+#### ✔ **Participation-based logic**
+
+* Tracks `totalVoters`
+* Tracks `totalVotes`
+* Ends voting early if everyone has voted
+
+#### ✔ **Weighted voting system**
+
+Same as the simple ballot.
+
+#### ✔ **Robust validation & access control**
+
+Using:
+
+* `onlyChair`
+* `validStage(Stage.X)` modifiers
+
+#### ✔ **Events**
+
+* `VoterRegistered`
+* `VoteCast`
+* `StageChanged`
+
+This contract demonstrates more advanced engineering:
+state machines, time windows, deterministic stage progression, and a more realistic on-chain voting workflow.
+
+---
 
 ## **How to Run the Contracts**
 
@@ -102,6 +161,8 @@ The contract computes the winning proposal based on vote counts.
 
 Each contract is self-contained and deployable independently.
 
+---
+
 ## **Technologies & Tools Used**
 
 * Solidity `^0.8.0`
@@ -110,6 +171,8 @@ Each contract is self-contained and deployable independently.
 * MetaMask (when needed)
 * Ethereum Virtual Machine fundamentals
 
+---
+
 ## **What This Repository Demonstrates**
 
 This repo shows practical understanding of:
@@ -117,9 +180,11 @@ This repo shows practical understanding of:
 * State management in Solidity
 * Mappings, arrays, and structs
 * Function visibility & memory types
-* Role-based logic
+* Role-based logic and access control
 * Events and logging
 * Time-based contract behavior
 * Voting algorithms and tallying
 * Input validation with `require`
 * Clean code structure with NatSpec
+* State machine design
+* Realistic vote lifecycle modeling
